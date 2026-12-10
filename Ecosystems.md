@@ -34,10 +34,17 @@ These are read for [[Shadow registries]] and for exact versions in [[Malicious p
 | --- | --- |
 | `package-lock.json`, `npm-shrinkwrap.json` | npm (lockfileVersion 1, 2, and 3) |
 | `yarn.lock` | npm, classic Yarn. A Yarn Berry file with no `resolved` lines yields no entries |
+| `pnpm-lock.yaml` | npm (lockfileVersion 5.x, 6.x, and 9.x) |
 | `poetry.lock` | PyPI |
 | `composer.lock` | Composer |
 
-Not read: `pnpm-lock.yaml`, `bun.lock`, `Cargo.lock`, `Gemfile.lock`, `uv.lock`, `pdm.lock`, `go.sum`, NuGet lockfiles. Declared names in the manifest are still checked. A range cannot mark one locked version `critical` for malware. Use [mal-check](https://github.com/omni-line/mal-check) for those lockfiles today.
+Not read: `bun.lock`, `Cargo.lock`, `Gemfile.lock`, `uv.lock`, `pdm.lock`, `go.sum`, NuGet lockfiles. Declared names in the manifest are still checked. A range cannot mark one locked version `critical` for malware. Use [mal-check](https://github.com/omni-line/mal-check) for those lockfiles today.
+
+### pnpm
+
+pnpm writes no URL for a package from the configured registry unless `lockfileIncludeTarballUrl` is set, so most `pnpm-lock.yaml` entries carry only an exact version. That version still decides [[Malicious packages]]: a `"chalk": "catalog:"` declaration is judged by the version pnpm installed. [[Shadow registries]] sees the URLs pnpm does record: tarball and git dependencies, the downloads of a runtime (node, deno, bun), one entry per host, and, in lockfiles before 9.x, the `registry` field of a resolution, which pnpm 7 and earlier download from. Directory (`file:`) dependencies count as locked and are not checked as registry packages.
+
+Each entry is read as pnpm reads it. The name and version come from the package key, and the resolution type alone picks what is fetched. A lockfile that cannot be read that way is a `lockfile` warning (exit 2 with `--strict`) instead of being read in part. That includes anchors, aliases, or tags, a URL on a line of its own or that pnpm could resolve to another host, a name or version field that contradicts the key, a name or version that would change the registry download URL, a resolution, name, or version in a snapshot, 9.x packages without snapshots, and a `lockfileVersion` that comes after the packages.
 
 ## Where the corpus comes from
 

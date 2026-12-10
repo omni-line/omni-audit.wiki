@@ -56,7 +56,7 @@ Color is `--color auto` (default), `always`, or `never`. In `auto`, color is on 
 
 ### Stats
 
-`manifests`, `lockfiles`, `config_files`, `hook_files` (omitted at 0), `installed_packages` (omitted at 0), `packages` (declarations), `resolved_packages` (lockfile rows judged), `unique_packages` (distinct names sent to a registry), `findings`, `skipped` (`--ignore` and `--safe-namespace`), `errors` (warning count), `suppressed` (baseline, omitted at 0), `duration_ms`.
+`manifests`, `lockfiles`, `config_files`, `hook_files` (omitted at 0), `installed_packages` (omitted at 0), `packages` (declarations), `resolved_packages` (lockfile rows with a URL, the ones judged for [[Shadow registries]]; most `pnpm-lock.yaml` rows have none), `unique_packages` (distinct names sent to a registry), `findings`, `skipped` (`--ignore` and `--safe-namespace`), `errors` (warning count), `suppressed` (baseline, omitted at 0), `duration_ms`.
 
 ### Warnings
 

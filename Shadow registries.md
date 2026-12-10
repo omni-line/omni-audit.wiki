@@ -20,13 +20,19 @@ Pass a hostname or a URL, repeatable or comma-separated. Every resolution whose 
 omni-audit --expected-host registry.example.com
 ```
 
+Give an internationalized hostname in its `xn--` form, as lockfiles hold it. A host that is not plain ASCII is refused.
+
+## How hosts are compared
+
+Hosts are compared the way package managers read them. Only ASCII letters are lowercased. A host that is not plain ASCII is always a finding, with or without `--expected-host`: the client maps it to another host before it connects, and that host cannot be known offline. An `http` or `https` URL whose host cannot be parsed, such as one with a percent-escape or no `//`, is a finding too, since clients still download from it.
+
 ## URLs that are not registry installs
 
 These schemes are ignored: `file:`, `link:`, `workspace:`, `portal:`, `git:`, `git+`, `github:`, `gitlab:`, `bitbucket:`, `gist:`, `ssh:`, `hg+`, `bzr+`, `svn+`.
 
 ## What is stored on the finding
 
-`registry` is the host. `url` and `resolved_url` pass through the same redaction as every other URL the tool prints. A password in the URL becomes `xxxxx` and the username is kept. A username with no password, which is how some registries pass a token, becomes `xxxxx`. Query parameters named `token`, `access_token`, `auth`, `auth_token`, `api_key`, `apikey`, `key`, `password`, `secret`, or `client_secret` become `xxxxx`. Text output also escapes the value the way it escapes every other field taken from a scanned file.
+`registry` is the host. `url` and `resolved_url` pass through the same redaction as every other URL the tool prints. A password in the URL becomes `xxxxx` and the username is kept. A username with no password, which is how some registries pass a token, becomes `xxxxx`. Query parameters named `token`, `access_token`, `auth`, `auth_token`, `api_key`, `apikey`, `key`, `password`, `secret`, or `client_secret` become `xxxxx`. In a URL that cannot be parsed, the whole query and anything up to an `@` become `xxxxx`. Text output also escapes the value the way it escapes every other field taken from a scanned file.
 
 `severity` is `high`.
 

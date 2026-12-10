@@ -3,7 +3,7 @@
 The GitHub Action installs a release archive, checks it against `checksums.txt`, and runs the binary. It does not use `go install`.
 
 ```yaml
-- uses: omni-line/omni-audit@v0.12.0
+- uses: omni-line/omni-audit@v0.13.0
 ```
 
 Pin the action to a release tag. A floating `@main` follows the workflow file, and the default binary is then the latest GitHub release.
@@ -14,7 +14,7 @@ Pin the action to a release tag. A floating `@main` follows the workflow file, a
 | --- | --- | --- |
 | `path` | `.` | Directory or manifest, relative to the workspace |
 | `args` | empty | Extra flags, parsed like a shell command. Example: `--safe-namespace '@acme/*' --min-severity high` |
-| `version` | the tag of the action, or `latest` when the ref is a branch or SHA | Release to download, such as `v0.12.0` |
+| `version` | the tag of the action, or `latest` when the ref is a branch or SHA | Release to download, such as `v0.13.0` |
 | `sarif` | `false` | Write SARIF to `sarif-file` instead of text to the log |
 | `sarif-file` | `omni-audit.sarif` | Path when `sarif` is true |
 
@@ -30,7 +30,7 @@ Run the workflow from the repository root so SARIF paths stay repository-relativ
 ## Code scanning
 
 ```yaml
-- uses: omni-line/omni-audit@v0.12.0
+- uses: omni-line/omni-audit@v0.13.0
   with:
     sarif: true
     args: --strict

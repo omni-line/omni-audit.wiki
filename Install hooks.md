@@ -30,14 +30,14 @@ The walk stops if it exceeds its caps (directory depth, 20,000 npm packages, or 
 
 ### Lockfile drift
 
-With `--installed`, each installed npm package is compared with the nearest `package-lock.json`, `npm-shrinkwrap.json`, or `yarn.lock`, walking up from the project that owns that `node_modules`. A nested app uses its own lockfile when it has one.
+With `--installed`, each installed npm package is compared with the nearest `package-lock.json`, `npm-shrinkwrap.json`, `yarn.lock`, or `pnpm-lock.yaml`, walking up from the project that owns that `node_modules`. pnpm packages are read from `node_modules/.pnpm/<id>/node_modules/<name>`. A nested app uses its own lockfile when it has one.
 
 | `kind` | Meaning |
 | --- | --- |
 | `version_mismatch` | The name is locked, at a different version. The message lists up to three locked versions |
 | `not_in_lockfile` | The nearest lockfile does not name this package |
 
-Drift is skipped when that project has no supported npm lockfile. A pnpm-only repo still gets the payload patterns. It does not get drift, because `pnpm-lock.yaml` is not parsed. There is no Python version-drift check.
+Drift is skipped when that project has no supported npm lockfile. There is no Python version-drift check.
 
 `--safe-namespace` does not suppress this check. A namespace you own can still ship a malicious install script. `--ignore` does skip the package name, for payloads and for drift.
 
@@ -57,6 +57,6 @@ A short file (40 lines or fewer), a `.pth`, a `binding.gyp`, a shell script, and
 
 For a payload kind: treat the machine as compromised, remove the package, delete the installed tree, and reinstall from a trusted lockfile.
 
-For drift: reinstall from the lockfile (`npm ci`, or `yarn install --frozen-lockfile`). A package or version that exists only on disk was not part of the review.
+For drift: reinstall from the lockfile (`npm ci`, `yarn install --frozen-lockfile`, or `pnpm install --frozen-lockfile`). A package or version that exists only on disk was not part of the review.
 
 `--no-install-hook` disables the check, including `--installed`.

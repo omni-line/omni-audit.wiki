@@ -1,6 +1,6 @@
 Omni Audit is a zero-config command-line scanner for supply-chain risk in dependency manifests, lockfiles, and package-manager configuration. It is a single Go binary. A scan does not install packages, and the only network calls are existence checks of package names against public registries.
 
-This wiki describes the behavior released in **v0.12.0**. Source and releases: [omni-line/omni-audit](https://github.com/omni-line/omni-audit).
+This wiki describes the behavior released in **v0.13.0**. Source and releases: [omni-line/omni-audit](https://github.com/omni-line/omni-audit).
 
 ## What one scan does
 
@@ -41,7 +41,7 @@ npm, Composer, PyPI, Go, Cargo, RubyGems, Maven, Conan, and Docker Hub. Manifest
 
 ## What this tool does not do
 
-Omni Audit is not a CVE scanner, an SBOM generator, or a sandbox. It does not score package age, maintainer changes, or sigstore provenance. It does not parse `pnpm-lock.yaml`, `Cargo.lock`, `Gemfile.lock`, `go.sum`, Gradle, `conanfile.py`, or images on GHCR, Quay, or ECR. Those gaps are listed on [[Roadmap]].
+Omni Audit is not a CVE scanner, an SBOM generator, or a sandbox. It does not score package age, maintainer changes, or sigstore provenance. It does not parse `Cargo.lock`, `Gemfile.lock`, `go.sum`, Gradle, `conanfile.py`, or images on GHCR, Quay, or ECR. Those gaps are listed on [[Roadmap]].
 
 ## Install
 
