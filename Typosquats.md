@@ -43,4 +43,4 @@ npm `@types` packages that encode a popular module are trusted and not reported.
 
 ## Agent rename
 
-`--agent` and `check` add an `actions` entry of type `rename` only when there is one suggestion and the distance is 1. Distance 2, or two equally close names, is left for a person. See [[Check command]].
+`--agent` and `check` add an `actions` entry of type `rename` only for a name that does not exist on the registry, with one suggestion at distance 1 and at least 6 letters and digits (since v0.15.1). A name that exists is never renamed, since it may be a real package one edit from a popular one. Everything else is left for a person. See [[Check command]].

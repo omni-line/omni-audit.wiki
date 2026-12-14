@@ -13,7 +13,7 @@ A manifest version counts as exact when it is one concrete version: `1.2.3`, `v1
 | Verdict | `severity` |
 | --- | --- |
 | This exact version is malware, or every published version is | `critical` |
-| Some versions are malware and this declaration is not pinned to a known-clean one | `high` |
+| Some versions are malware and this declaration is not pinned to a known-clean one | `high`, with `affected_versions` listing the versions and ranges to avoid (since v0.14.0) |
 | This exact version is not in the advisory | no finding |
 
 A package that was hijacked once and later republished clean is not reported at the clean version.
