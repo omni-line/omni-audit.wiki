@@ -1,6 +1,6 @@
 # Malicious packages
 
-`reason=malicious`, rule **OA004**. Offline. Every lockfile resolution and every declared dependency is checked against the OpenSSF malicious-packages database (`MAL-` advisories) embedded from [mal-check](https://github.com/omni-line/mal-check) `pkg/maldb`. The snapshot is about 239,000 advisories. Fresher data ships when that module is bumped. A scan never downloads it.
+`reason=malicious`, rule **OA004**. Offline. Every lockfile resolution and every declared dependency is checked against the OpenSSF malicious-packages database (`MAL-` advisories) embedded from [mal-check](https://github.com/omni-line/mal-check) `pkg/maldb`. As of v0.15.2 the snapshot is the OpenSSF data of 2026-12-15, about 243,000 advisories. Fresher data ships when that module is bumped. A scan never downloads it.
 
 ## What is compared
 

@@ -1,6 +1,6 @@
 Omni Audit is a zero-config command-line scanner for supply-chain risk in dependency manifests, lockfiles, and package-manager configuration. It is a single Go binary. A scan does not install packages, and the only network calls are existence checks of package names against public registries.
 
-This wiki describes the behavior released in **v0.13.0**. Source and releases: [omni-line/omni-audit](https://github.com/omni-line/omni-audit).
+This wiki describes the behavior released in **v0.15.2**. Source and releases: [omni-line/omni-audit](https://github.com/omni-line/omni-audit).
 
 ## What one scan does
 
@@ -17,12 +17,21 @@ A default run walks the tree and performs every check below. Each check has a st
 
 `--only malicious,typosquat,registry_config,install_hook` makes no network requests. `--no-unclaimed` is the other way to drop the only networked check.
 
+Two more checks read the files of a tree directly. Both are offline, and a default run does not perform them.
+
+| Check | `reason` | Rule | How to run it | Page |
+| --- | --- | --- | --- | --- |
+| Known malware and injected code in the files of a tree | `filesystem` | OA007 | `--filescan`, or `omni-audit filescan` | [[Filesystem scan]] |
+| Files added, modified, or deleted since a recorded baseline | `integrity` | OA008 | `omni-audit integrity` | [[Integrity baselines]] |
+
 ## Commands
 
 | Command | What it does | Page |
 | --- | --- | --- |
 | `omni-audit [path]` | Scan a tree, or one manifest file | [[Scanning]] |
 | `omni-audit check --ecosystem <name> <package>` | Look up names without walking a tree | [[Check command]] |
+| `omni-audit filescan [path]` | Look for malware and injected code in the files of a tree | [[Filesystem scan]] |
+| `omni-audit integrity init [path]`, `omni-audit integrity check [path]` | Record the hashes of a directory, then report what changed | [[Integrity baselines]] |
 
 `check` runs unclaimed, typosquat, and malicious only. Shadow registry, registry configuration, and install hooks need files on disk.
 

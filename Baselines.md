@@ -1,6 +1,8 @@
 # Baselines
 
-Four mechanisms hide findings. They are not interchangeable.
+Five flags hide findings. They are not interchangeable.
+
+This page is about the findings of a scan. For the hashes of a directory, see [[Integrity baselines]].
 
 | Flag | Matches | Effect |
 | --- | --- | --- |
@@ -11,6 +13,8 @@ Four mechanisms hide findings. They are not interchangeable.
 | `--exclude GLOB` | Path or directory name, relative to the scan root | The walk does not enter it |
 
 `--ignore`, `--safe-namespace`, `--exclude`, and `--expected-host` are repeatable or comma-separated. Globs use `*` and `?`.
+
+`filescan` accepts `--baseline` and `--exclude`. See [[Filesystem scan]].
 
 ## Fingerprint
 

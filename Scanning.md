@@ -22,6 +22,8 @@ Directories that are never descended into:
 
 `--exclude` adds directory names or globs relative to the scan root. `--installed` is the exception: it enters `node_modules`, `.venv`, `venv`, and `site-packages` for the install-hook check only. See [[Install hooks]].
 
+`--filescan` adds a second walk with its own rules. It reads every file, and it enters `node_modules`, `vendor`, `dist`, `build`, and `target`. See [[Filesystem scan]].
+
 Symlinked directories are not followed. A symlinked file is read only when its target stays inside the scan root. FIFOs and device files are rejected before they are opened, so a hostile tree cannot hang the process. Each file is capped at 10 MiB.
 
 ## What is collected from a manifest
@@ -37,8 +39,9 @@ The same name is looked up once per ecosystem, not once per declaration. Every d
 3. [[Shadow registries]] from lockfile URLs. The same parse feeds [[Malicious packages]].
 4. [[Registry configuration]].
 5. [[Install hooks]].
-6. [[Typosquats]], offline, against the embedded corpus.
-7. [[Malicious packages]]. A name that is both unclaimed and known malware keeps only the malicious finding, because "claim this name" is the wrong fix for a package the registry has already removed.
+6. [[Filesystem scan]], only with `--filescan`.
+7. [[Typosquats]], offline, against the embedded corpus.
+8. [[Malicious packages]]. A name that is both unclaimed and known malware keeps only the malicious finding, because "claim this name" is the wrong fix for a package the registry has already removed.
 
 Cancellation (Ctrl-C, SIGTERM) stops work that has not started. In-flight registry calls finish or time out. A cancelled scan returns what it has and exits 2.
 
@@ -59,5 +62,6 @@ A problem that does not abort the scan is a warning. `complete` is false when an
 | `lockfile` | A lockfile could not be read or parsed |
 | `config` | A configuration file could not be read |
 | `installed` | An installed-tree path could not be read, or the walk hit its cap |
+| `filesystem` | With `--filescan`: a file could not be read, was larger than 2 MiB and only partly read, or is a symlink that leaves the root |
 
 Without `--strict`, warnings do not change the exit code. With `--strict`, any warning exits 2. See [[Exit codes]].

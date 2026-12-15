@@ -15,6 +15,8 @@
 [[Shadow registries]]
 [[Registry configuration]]
 [[Install hooks]]
+[[Filesystem scan]]
+[[Integrity baselines]]
 
 **Results**
 [[Output]]

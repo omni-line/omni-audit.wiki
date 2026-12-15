@@ -18,15 +18,19 @@ Flags work before or after the path. There is at most one path. Repeatable flags
 
 | Flag | Effect |
 | --- | --- |
-| `--only LIST` | Run only these: `unclaimed`, `shadow_registry`, `typosquat`, `malicious`, `registry_config`, `install_hook`. Cannot be combined with a `--no-*` check flag |
+| `--only LIST` | Run only these: `unclaimed`, `shadow_registry`, `typosquat`, `malicious`, `registry_config`, `install_hook`, `filesystem`. Cannot be combined with a `--no-*` check flag |
 | `--no-unclaimed` | Skip public-registry existence checks. No network |
 | `--no-sources` | Skip shadow-registry findings. Lockfiles are still read for malware |
 | `--no-typosquat` | Skip the corpus comparison |
 | `--no-malicious` | Skip OpenSSF `MAL-` advisories |
 | `--no-registry-config` | Skip package-manager config |
 | `--no-install-hook` | Skip install hooks, including the `--installed` walk |
+| `--filescan` | Also run the [[Filesystem scan]]. Off by default |
+| `--custom-hashes FILE` | With `--filescan` or `--only filesystem`: extra SHA-256 indicators, one hex digest per line |
 
 `check` does not accept `--only` or the `--no-*` flags other than `--no-typosquat`. See [[Check command]].
+
+`filescan` and `integrity` are separate commands with a shorter set of flags. See [[Filesystem scan]] and [[Integrity baselines]].
 
 ## Typosquats
 

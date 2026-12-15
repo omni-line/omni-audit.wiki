@@ -19,7 +19,7 @@ Each release publishes `checksums.txt`, a keyless cosign bundle on that file, a 
 ## From source
 
 ```bash
-go install github.com/omni-line/omni-audit/cmd/omni-audit@v0.13.0
+go install github.com/omni-line/omni-audit/cmd/omni-audit@v0.15.2
 ```
 
 Or clone the repository and run `make build`. The binary is `bin/omni-audit`. `go install` records the module version. A local `make build` stamps the version from `git describe` via `-ldflags`.

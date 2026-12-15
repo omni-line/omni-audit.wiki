@@ -17,8 +17,12 @@ Findings win. A scan that both found something and could not read a file exits 1
 | Tree scan, default | 0 | 1 |
 | Tree scan, `--strict` | 2 | 1 |
 | `check` | 2 | 1 |
+| `filescan`, default | 0 | 1 |
+| `filescan`, `--strict` | 2 | 1 |
 
 `check` sets the unknown-fails policy so a registry timeout is not reported as a safe name. A tree scan does not, unless you pass `--strict`. Use `--strict` in CI when a failed lookup must fail the job.
+
+`integrity check` records no warnings: it exits 0 with no drift and 1 with drift. `filescan` and `integrity` exit 2 when the directory does not exist, and `integrity check` exits 2 when the baseline is missing or cannot be read. See [[Filesystem scan]] and [[Integrity baselines]].
 
 ## Severity gate
 
@@ -34,7 +38,7 @@ That ignores `low` (a claimed npm scope) and `medium` (a distance-2 scope peer, 
 
 ## Usage errors
 
-Exit 2, with `error:` on stderr: more than one path, a bad `--format`, `--distance` other than 1 or 2, `--timeout` that is not positive, `--concurrency` outside 1–256, `--retries` outside 0–10, `--only` combined with a `--no-*` check flag, `--agent` combined with `--format text` or `--format sarif`, a baseline file of the wrong shape, an unknown ecosystem, or a package name the registry would reject.
+Exit 2, with `error:` on stderr: more than one path, a bad `--format`, `--distance` other than 1 or 2, `--timeout` that is not positive, `--concurrency` outside 1–256, `--retries` outside 0–10, `--only` combined with a `--no-*` check flag, `--agent` combined with `--format text` or `--format sarif`, a baseline file of the wrong shape, a `--custom-hashes` line that is not a SHA-256, an unknown ecosystem, or a package name the registry would reject.
 
 `--help` and `--version` exit 0.
 

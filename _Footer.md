@@ -1,1 +1,1 @@
-Omni Audit is maintained by [Omni Line](https://omniline.app). Source: [github.com/omni-line/omni-audit](https://github.com/omni-line/omni-audit). This wiki matches v0.13.0.
+Omni Audit is maintained by [Omni Line](https://omniline.app). Source: [github.com/omni-line/omni-audit](https://github.com/omni-line/omni-audit). This wiki matches v0.15.2.
